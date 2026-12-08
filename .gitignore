@@ -2,6 +2,14 @@
 *.gen.*
 .godot/
 
+run-*
+build-*
+demo/assets/imported/**
+demo/addons/**
+demo-openxr/assets/imported/**
+demo-openxr/addons/**
+!demo/addons/w3map_editor/**
+
 # Ignore library files but not the gdextension file
 demo/bin/*
 !demo/bin/android
