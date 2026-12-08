@@ -2,7 +2,6 @@
 class_name PathFinder
 extends RefCounted
 
-
 const SQRT2: float = 1.41421356237
 const INF_COST: float = 1.0e30
 
@@ -22,6 +21,7 @@ const DIRECTIONS: Array[Vector2i] = [
 var _width: int
 var _depth: int
 
+var _grid_utils: MapGridUtils
 var _heights: PackedFloat32Array
 
 var _g_score: PackedFloat32Array
@@ -38,25 +38,47 @@ var _heap: Array[Vector2] = []
 # PUBLIC API
 # --------------------------------------------------
 
-func find_path(
+func initialize(
 	shape: HeightMapShape3D,
+	grid_utils: MapGridUtils
+) -> bool:
+	if shape == null:
+		push_error("PathFinder: HeightMapShape3D is null.")
+		return false
+
+	if grid_utils == null:
+		push_error("PathFinder: MapGridUtils is null.")
+		return false
+
+	_width = shape.map_width
+	_depth = shape.map_depth
+
+	if _width <= 0 or _depth <= 0:
+		push_error("PathFinder: Invalid heightmap dimensions.")
+		return false
+
+	if grid_utils.width != _width or grid_utils.depth != _depth:
+		push_error("PathFinder: MapGridUtils dimensions do not match the heightmap.")
+		return false
+
+	_heights = shape.map_data
+
+	if _heights.size() != _width * _depth:
+		push_error("PathFinder: Invalid heightmap data.")
+		return false
+
+	_grid_utils = grid_utils
+	return true
+
+
+func find_path(
 	start: Vector2i,
 	goal: Vector2i,
 	max_step_height: float = INF,
 	height_cost_weight: float = 0.0
 ) -> Array[Vector2i]:
 
-	if shape == null:
-		return []
-
-	_width = shape.map_width
-	_depth = shape.map_depth
-	_heights = shape.map_data
-
-	if _width <= 0 or _depth <= 0:
-		return []
-
-	if _heights.size() != _width * _depth:
+	if _grid_utils == null or _heights.is_empty():
 		return []
 
 	if not _in_bounds(start) or not _in_bounds(goal):
@@ -202,27 +224,15 @@ func find_path(
 # GRID UTILITIES
 # --------------------------------------------------
 func _in_bounds(pos: Vector2i) -> bool:
-	return (
-		pos.x >= 0
-		and pos.y >= 0
-		and pos.x < _width
-		and pos.y < _depth
-	)
+	return _grid_utils.is_valid(pos)
 
 
 func _to_index(pos: Vector2i) -> int:
-	var map_y := _depth - 1 - pos.y
-	return map_y * _width + pos.x
+	return _grid_utils.to_index(pos)
 
 
 func _to_coord(index: int) -> Vector2i:
-	var map_x := index % _width
-	var map_y := index / _width
-
-	return Vector2i(
-		map_x,
-		_depth - 1 - map_y
-	)
+	return _grid_utils.to_coord(index)
 
 
 func _is_walkable(index: int) -> bool:

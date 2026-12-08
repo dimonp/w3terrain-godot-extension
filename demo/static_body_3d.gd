@@ -1,5 +1,7 @@
 extends StaticBody3D
 
+var _grid_utils: MapGridUtils
+
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
 var _map
@@ -12,14 +14,18 @@ enum CellTypes {
 	WATER 	= 1 << 3
 }
 
-func initialize(map_node: Object) -> void:
+func initialize(
+	map_node: Object,
+	grid_utils: MapGridUtils
+) -> void:
 	_map = map_node.map
-	collision_shape.shape = generate_terrain_collision()
+	_grid_utils = grid_utils
+	collision_shape.shape = _generate_terrain_collision()
 	collision_shape.owner = null
 	print("Collision shape generated.")
 
 # Create a new HeightMapShape3D resource
-func generate_terrain_collision() -> HeightMapShape3D:
+func _generate_terrain_collision() -> HeightMapShape3D:
 	var size_2d = _map.get_map_size()
 
 	var position_x = CELL_SIZE * (size_2d.x / 2) + CELL_SIZE / 2.0
@@ -35,33 +41,37 @@ func generate_terrain_collision() -> HeightMapShape3D:
 	heightmap_shape.map_width = size_2d.x
 	heightmap_shape.map_depth = size_2d.y
 
-	var map_data: PackedFloat32Array = generate_height_data(size_2d)
+	var map_data: PackedFloat32Array = _generate_height_data(size_2d)
 	print("Height maps size: ", map_data.size())
 
 	heightmap_shape.map_data = map_data
 	return heightmap_shape
 
 
-func is_ground(type: int) -> bool:
+func _is_ground(type: int) -> bool:
 	return type is int and type & CellTypes.GROUND
 
-func is_water(type: int) -> bool:
+func _is_water(type: int) -> bool:
 	return type is int and type & CellTypes.WATER
 
-func is_cliff(type: int) -> bool:
+func _is_cliff(type: int) -> bool:
 	return type is int and type & CellTypes.CLIFF
 
-func is_coord_valid(x: int, y: int, size: Vector2i):
+func _is_coord_valid(x: int, y: int, size: Vector2i):
 	return x < size.x and y < size.y
 
-func set_height(data: PackedFloat32Array, x: int, y: int, size: Vector2i):
-	if is_coord_valid(x, y, size):
+func _set_height(data: PackedFloat32Array, x: int, y: int, size: Vector2i):
+	if _is_coord_valid(x, y, size):
 		var coord: Vector2i = Vector2i(x, y)
+		var index := _grid_utils.to_index(coord)
+		if index < 0: 
+			return
+
 		var cell_height = _map.get_cell_height(coord)
 		# z is mirrored
-		data[(size.y - y - 1) * size.x + x] = cell_height / CELL_SIZE
+		data[index] = cell_height / CELL_SIZE
 
-func generate_height_data(size: Vector2i) -> PackedFloat32Array:
+func _generate_height_data(size: Vector2i) -> PackedFloat32Array:
 	var data: PackedFloat32Array = PackedFloat32Array()
 	data.resize(size.x * size.y)
 	data.fill(NAN)
@@ -73,9 +83,9 @@ func generate_height_data(size: Vector2i) -> PackedFloat32Array:
 
 			var coord: Vector2i = Vector2i(x, y)
 			var cell_type = _map.get_cellpoint_type(coord)
-			if is_water(cell_type): continue
+			if _is_water(cell_type): continue
 
-			if is_ground(cell_type):
-				set_height(data, x, y, size)
+			if _is_ground(cell_type):
+				_set_height(data, x, y, size)
 
 	return data

@@ -1,26 +1,15 @@
 @tool
 extends W3MapNodeEditor
 
-var path_finder: PathFinder = PathFinder.new()
-
 signal selector_changed(coords: Vector2i)
+
+var _grid_utils: MapGridUtils
+var _path_finder: PathFinder
+
+var _path_start: Vector2i = Vector2i(64, 64)
 
 @onready var path_visualizer: PathVisualizer3D = $PathVisualizer3D
 @onready var collision: CollisionShape3D = $StaticBody3D/CollisionShape3D
-
-func _find_path(
-	start: Vector2i,
-	finish: Vector2i
-) -> Array[Vector2i]:
-	var height_shape: HeightMapShape3D = \
-		collision.shape as HeightMapShape3D
-
-	var path: Array[Vector2i] = path_finder.find_path(
-		height_shape,
-		start,
-		finish
-	)
-	return path
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton:
@@ -32,14 +21,18 @@ func _unhandled_input(event):
 				
 				print("selected_coords ", cell_coords)
 
-				var start: Vector2i = Vector2i(64, 64)
-				var path = _find_path(start, cell_coords)
-
+				var path = _path_finder.find_path(_path_start, cell_coords)
 				if path.is_empty():
 					print("Путь не найден")
 				else:
 					print("Найден путь. Количество точек: ", path.size())
 					path_visualizer.show_path(path)
+					
+		if event.button_index == MouseButton.MOUSE_BUTTON_MIDDLE and event.pressed:
+			var cell_coords = map.pick_cell_by_screen_position(event.position)
+			if cell_coords is Vector2i:
+				_path_start = cell_coords
+				print("path_start=", cell_coords)
 
 func _ready():
 	print("Map node ready: ", name)
@@ -52,13 +45,19 @@ func _on_map_initialized(_map_node: Object) -> void:
 	var map_info_ui = $"%MapInfoUI"
 	map_info_ui.map_name = map_name
 	map_info_ui.map_size = map_size
-	
+
 	if not Engine.is_editor_hint():
+		_grid_utils = MapGridUtils.new(map_size.x, map_size.y)
+
 		var collision_node = $StaticBody3D
-		collision_node.initialize(self)
-	
-	if not Engine.is_editor_hint():
-		path_visualizer.initialize(collision)
+		collision_node.initialize(self, _grid_utils)
+
+		var height_shape: HeightMapShape3D = \
+			collision.shape as HeightMapShape3D
+		_path_finder = PathFinder.new()
+		_path_finder.initialize(height_shape, _grid_utils)
+
+		path_visualizer.initialize(collision, _grid_utils)
 
 func _on_map_info_ui_create_new_map(size_x: int, size_y: int) -> void:
 	var size := Vector2i(size_x, size_y)

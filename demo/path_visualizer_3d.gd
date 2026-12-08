@@ -2,6 +2,7 @@
 class_name PathVisualizer3D
 extends Node3D
 
+var _grid_utils: MapGridUtils
 
 # HeightMap collision shape used to calculate route positions.
 @export var collision_shape: CollisionShape3D
@@ -57,8 +58,7 @@ func _ready() -> void:
 
 	_initialize_materials()
 
-	if collision_shape != null:
-		initialize(collision_shape)
+	# Call initialize() after creating MapGridUtils for the heightmap.
 
 
 # Creates and initializes all shared shader materials.
@@ -94,7 +94,10 @@ func _initialize_materials() -> void:
 
 
 # Initializes the visualizer with a HeightMapShape3D.
-func initialize(shape_node: CollisionShape3D) -> bool:
+func initialize(
+	shape_node: CollisionShape3D,
+	grid_utils: MapGridUtils
+) -> bool:
 	if shape_node == null:
 		push_error("PathVisualizer3D: CollisionShape3D is null.")
 		return false
@@ -103,40 +106,54 @@ func initialize(shape_node: CollisionShape3D) -> bool:
 		push_error("PathVisualizer3D: Expected HeightMapShape3D.")
 		return false
 
-	collision_shape = shape_node
-	_height_map = collision_shape.shape as HeightMapShape3D
+	if grid_utils == null:
+		push_error("PathVisualizer3D: MapGridUtils is null.")
+		return false
 
-	_map_width = _height_map.map_width
-	_map_depth = _height_map.map_depth
-	_heights = _height_map.map_data
+	var height_map := shape_node.shape as HeightMapShape3D
+	var map_width := height_map.map_width
+	var map_depth := height_map.map_depth
 
-	if _heights.size() != _map_width * _map_depth:
+	if map_width <= 0 or map_depth <= 0:
+		push_error("PathVisualizer3D: Invalid heightmap dimensions.")
+		return false
+
+	if grid_utils.width != map_width or grid_utils.depth != map_depth:
+		push_error("PathVisualizer3D: MapGridUtils dimensions do not match the heightmap.")
+		return false
+
+	var heights := height_map.map_data
+
+	if heights.size() != map_width * map_depth:
 		push_error("PathVisualizer3D: Invalid heightmap data.")
 		return false
+
+	collision_shape = shape_node
+	_height_map = height_map
+	_map_width = map_width
+	_map_depth = map_depth
+	_heights = heights
+	_grid_utils = grid_utils
 
 	return true
 
 
 # Displays a route defined by HeightMap grid coordinates.
 func show_path(path: Array[Vector2i]) -> bool:
-	if _height_map == null:
-		if collision_shape == null or not initialize(collision_shape):
-			return false
+	if _height_map == null or _grid_utils == null:
+		push_error("PathVisualizer3D: Call initialize() before show_path().")
+		return false
 
 	var points := PackedVector3Array()
 
 	for grid_point in path:
 		# Stop if the grid coordinate is outside the heightmap.
-		if (
-			grid_point.x < 0 or grid_point.x >= _map_width
-			or grid_point.y < 0 or grid_point.y >= _map_depth
-		):
+		if not _grid_utils.is_valid(grid_point):
 			break
 
-		# Convert the input Y coordinate to the heightmap array coordinate.
-		var map_y := _map_depth - 1 - grid_point.y
-
-		var index := map_y * _map_width + grid_point.x
+		# Convert the grid coordinate to the heightmap array index.
+		var index := _grid_utils.to_index(grid_point)
+		var map_y := index / _map_width
 		var height := _heights[index]
 
 		# NaN indicates that no terrain surface exists at this point.
