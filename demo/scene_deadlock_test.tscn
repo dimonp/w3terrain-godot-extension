@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://cgj68kqe14v38" path="res://assets/textures/water_foam.png" id="19_me0t4"]
 [ext_resource type="Shader" uid="uid://btgygwwtwjpcm" path="res://assets/shaders/terrain_ground.gdshader" id="20_eptg5"]
 [ext_resource type="Shader" uid="uid://bwccr61ip4qcc" path="res://assets/shaders/terrain_cliff.gdshader" id="21_e7r8p"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="21_w7jns"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="24_x3lqj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fnoqs"]
@@ -338,6 +339,12 @@ script = ExtResource("24_x3lqj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="W3MapNode/StaticBody3D" unique_id=710193185]
 shape = SubResource("HeightMapShape3D_260s1")
+
+[node name="PathVisualizer3D" type="Node3D" parent="W3MapNode" unique_id=1655139176]
+script = ExtResource("21_w7jns")
+arrow_spacing = 30.0
+arrow_speed = 10.0
+marker_radius = 20.0
 
 [node name="Test_MeshInstance3D_0" type="MeshInstance3D" parent="." unique_id=146938219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1221.9264, -98.78076, -1926.3451)

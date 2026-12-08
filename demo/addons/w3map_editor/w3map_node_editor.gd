@@ -26,7 +26,6 @@ var cell_editor: Dictionary = {
 
 var selected_coords: Vector2i:
 	set(value):
-		print("selected_coords ",value)
 		selected_coords = value
 		cell_viewer["coords"] = selected_coords
 		cell_viewer["position"] = map.get_cellpoint_position(selected_coords)

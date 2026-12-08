@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cgj68kqe14v38" path="res://assets/textures/water_foam.png" id="20_awc2e"]
 [ext_resource type="Shader" uid="uid://btgygwwtwjpcm" path="res://assets/shaders/terrain_ground.gdshader" id="21_7ql47"]
 [ext_resource type="Shader" uid="uid://bwccr61ip4qcc" path="res://assets/shaders/terrain_cliff.gdshader" id="22_ao3jg"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="24_3rm3j"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="25_83cl1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrm1c"]
@@ -185,7 +186,7 @@ albedo_color = Color(1, 1, 0, 1)
 
 [sub_resource type="HeightMapShape3D" id="HeightMapShape3D_260s1"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thdgx"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_auh1n"]
 shading_mode = 0
 vertex_color_use_as_albedo = true
 
@@ -281,11 +282,17 @@ shape = SubResource("HeightMapShape3D_260s1")
 
 [node name="DebugAxis3D" type="MeshInstance3D" parent="W3MapNode/StaticBody3D" unique_id=1559298727]
 transform = Transform3D(1, 0, 0, 0, 1, -2.9802326e-08, 0, 2.9802326e-08, 1, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_thdgx")
+material_override = SubResource("StandardMaterial3D_auh1n")
 skeleton = NodePath("../..")
 script = ExtResource("1_07g38")
 axis_size = 1000.0
 axis_thickness = 0.1
+
+[node name="PathVisualizer3D" type="Node3D" parent="W3MapNode" unique_id=1707841909]
+script = ExtResource("24_3rm3j")
+arrow_spacing = 30.0
+arrow_speed = 10.0
+marker_radius = 20.0
 
 [connection signal="create_new_map" from="CanvasLayer/MapInfoUI" to="W3MapNode" method="_on_map_info_ui_create_new_map"]
 [connection signal="map_initialized" from="W3MapNode" to="W3MapNode" method="_on_map_initialized"]

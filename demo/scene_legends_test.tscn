@@ -20,6 +20,7 @@
 [ext_resource type="Shader" uid="uid://btgygwwtwjpcm" path="res://assets/shaders/terrain_ground.gdshader" id="20_s6ksf"]
 [ext_resource type="Shader" uid="uid://bwccr61ip4qcc" path="res://assets/shaders/terrain_cliff.gdshader" id="21_02nfn"]
 [ext_resource type="Texture2D" uid="uid://uks8qsay3qa5" path="res://assets/test/Cliff/Cliff1.png" id="21_y01pv"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="22_73whu"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="24_laj5i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrm1c"]
@@ -181,7 +182,7 @@ shader_parameter/albedo = Color(1, 1, 1, 1)
 shading_mode = 0
 albedo_color = Color(1, 1, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jfbu5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73whu"]
 shading_mode = 0
 vertex_color_use_as_albedo = true
 
@@ -353,7 +354,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 500, 0)
 script = ExtResource("24_laj5i")
 
 [node name="DebugAxis3D2" type="MeshInstance3D" parent="W3MapNode/StaticBody3D" unique_id=1321353043]
-material_override = SubResource("StandardMaterial3D_jfbu5")
+material_override = SubResource("StandardMaterial3D_73whu")
 ignore_occlusion_culling = true
 skeleton = NodePath("../../../FreeLookCamera")
 script = ExtResource("18_hrm1c")
@@ -362,6 +363,12 @@ axis_thickness = 0.01
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="W3MapNode/StaticBody3D" unique_id=1510340023]
 shape = SubResource("HeightMapShape3D_260s1")
+
+[node name="PathVisualizer3D" type="Node3D" parent="W3MapNode" unique_id=718104415]
+script = ExtResource("22_73whu")
+arrow_spacing = 30.0
+arrow_speed = 10.0
+marker_radius = 20.0
 
 [node name="Test_MeshInstance3D_0" type="MeshInstance3D" parent="." unique_id=1576235610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1125.7684, 178.32813, -1390.9862)

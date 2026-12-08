@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://clefr3i4v05fs" path="res://w3map_node.gd" id="22_fgbw3"]
 [ext_resource type="Shader" uid="uid://dapke3xfnlcxa" path="res://assets/shaders/water.gdshader" id="23_4d0w6"]
 [ext_resource type="Texture2D" uid="uid://cgj68kqe14v38" path="res://assets/textures/water_foam.png" id="24_dhcr8"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="24_l2iv0"]
 [ext_resource type="Shader" uid="uid://btgygwwtwjpcm" path="res://assets/shaders/terrain_ground.gdshader" id="25_ciwsl"]
 [ext_resource type="Shader" uid="uid://bwccr61ip4qcc" path="res://assets/shaders/terrain_cliff.gdshader" id="26_e5csi"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="29_rka03"]
@@ -278,6 +279,12 @@ script = ExtResource("29_rka03")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="W3MapNode/StaticBody3D" unique_id=894093366]
 shape = SubResource("HeightMapShape3D_260s1")
+
+[node name="PathVisualizer3D" type="Node3D" parent="W3MapNode" unique_id=1900684860]
+script = ExtResource("24_l2iv0")
+arrow_spacing = 30.0
+arrow_speed = 10.0
+marker_radius = 20.0
 
 [connection signal="height_decrease_button_pressed" from="EditorInfoUI" to="W3MapNode" method="_on_editor_info_ui_height_decrease_button_pressed"]
 [connection signal="height_increase_button_pressed" from="EditorInfoUI" to="W3MapNode" method="_on_editor_info_ui_height_increase_button_pressed"]

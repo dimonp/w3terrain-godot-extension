@@ -22,6 +22,7 @@
 [ext_resource type="ArrayMesh" uid="uid://d3wc5586kb13g" path="res://assets/imported/Geosets/ground_ramps.obj" id="20_2cxwy"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="20_vuprs"]
 [ext_resource type="Texture2D" uid="uid://clek2bqbss2gv" path="res://assets/imported/ReplaceableTextures/Cliff/Cliff1.dds" id="21_qi3jj"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="23_4wjiy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrm1c"]
 shading_mode = 0
@@ -184,7 +185,7 @@ albedo_color = Color(1, 1, 0, 1)
 
 [sub_resource type="HeightMapShape3D" id="HeightMapShape3D_260s1"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hh2g8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wirlx"]
 shading_mode = 0
 vertex_color_use_as_albedo = true
 
@@ -256,6 +257,7 @@ camera = NodePath("../FreeLookCamera")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8192, 0, 4096)
 top_level = true
 script = ExtResource("18_7ks05")
+metadata/_edit_group_ = true
 
 [node name="W3SurfaceWater" type="W3SurfaceWater" parent="W3MapNode" unique_id=2114392250 node_paths=PackedStringArray("map_node")]
 water_material = SubResource("ShaderMaterial_1spff")
@@ -277,12 +279,16 @@ shape = SubResource("HeightMapShape3D_260s1")
 
 [node name="DebugAxis3D" type="MeshInstance3D" parent="W3MapNode/StaticBody3D" unique_id=1559298727]
 transform = Transform3D(1, 0, 0, 0, 1, -2.9802326e-08, 0, 2.9802326e-08, 1, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_hh2g8")
+material_override = SubResource("StandardMaterial3D_wirlx")
 skeleton = NodePath("../..")
 script = ExtResource("1_hh2g8")
 axis_size = 1000.0
 axis_thickness = 0.1
 
-[connection signal="create_new_map" from="CanvasLayer/MapInfoUI" to="W3MapNode" method="_on_map_info_ui_create_new_map"]
-[connection signal="map_initialized" from="W3MapNode" to="W3MapNode" method="_on_map_initialized"]
+[node name="PathVisualizer3D" type="Node3D" parent="W3MapNode" unique_id=1802270186]
+script = ExtResource("23_4wjiy")
+arrow_spacing = 30.0
+arrow_speed = 10.0
+marker_radius = 20.0
+
 [connection signal="map_initialized" from="W3MapNode" to="W3MapNode/StaticBody3D" method="_on_w_3_map_node_map_initialized"]

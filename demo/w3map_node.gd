@@ -1,9 +1,26 @@
 @tool
 extends W3MapNodeEditor
 
+var path_finder: PathFinder = PathFinder.new()
+
 signal selector_changed(coords: Vector2i)
 
-@onready var collision_node = $StaticBody3D
+@onready var path_visualizer: PathVisualizer3D = $PathVisualizer3D
+@onready var collision: CollisionShape3D = $StaticBody3D/CollisionShape3D
+
+func _find_path(
+	start: Vector2i,
+	finish: Vector2i
+) -> Array[Vector2i]:
+	var height_shape: HeightMapShape3D = \
+		collision.shape as HeightMapShape3D
+
+	var path: Array[Vector2i] = path_finder.find_path(
+		height_shape,
+		start,
+		finish
+	)
+	return path
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton:
@@ -12,6 +29,17 @@ func _unhandled_input(event):
 			if cell_coords is Vector2i:
 				selected_coords = cell_coords
 				selector_changed.emit(cell_coords)
+				
+				print("selected_coords ", cell_coords)
+
+				var start: Vector2i = Vector2i(64, 64)
+				var path = _find_path(start, cell_coords)
+
+				if path.is_empty():
+					print("Путь не найден")
+				else:
+					print("Найден путь. Количество точек: ", path.size())
+					path_visualizer.show_path(path)
 
 func _ready():
 	print("Map node ready: ", name)
@@ -24,6 +52,13 @@ func _on_map_initialized(_map_node: Object) -> void:
 	var map_info_ui = $"%MapInfoUI"
 	map_info_ui.map_name = map_name
 	map_info_ui.map_size = map_size
+	
+	if not Engine.is_editor_hint():
+		var collision_node = $StaticBody3D
+		collision_node.initialize(self)
+	
+	if not Engine.is_editor_hint():
+		path_visualizer.initialize(collision)
 
 func _on_map_info_ui_create_new_map(size_x: int, size_y: int) -> void:
 	var size := Vector2i(size_x, size_y)

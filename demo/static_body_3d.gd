@@ -3,6 +3,7 @@ extends StaticBody3D
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
 var _map
+
 const CELL_SIZE = 128.0
 enum CellTypes {
 	GROUND	= 1 << 0,
@@ -11,7 +12,7 @@ enum CellTypes {
 	WATER 	= 1 << 3
 }
 
-func _on_w3_map_node_map_initialized(map_node: Object) -> void:
+func initialize(map_node: Object) -> void:
 	_map = map_node.map
 	collision_shape.shape = generate_terrain_collision()
 	collision_shape.owner = null

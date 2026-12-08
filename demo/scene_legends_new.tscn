@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://clek2bqbss2gv" path="res://assets/imported/ReplaceableTextures/Cliff/Cliff1.dds" id="17_otsph"]
 [ext_resource type="Shader" uid="uid://dapke3xfnlcxa" path="res://assets/shaders/water.gdshader" id="23_qe25m"]
 [ext_resource type="Texture2D" uid="uid://cgj68kqe14v38" path="res://assets/textures/water_foam.png" id="24_b6pdu"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="24_vv7lr"]
 [ext_resource type="Script" uid="uid://clefr3i4v05fs" path="res://w3map_node.gd" id="25_s2tdf"]
 [ext_resource type="Texture2D" uid="uid://ck4jeri3rja1b" path="res://godot.png" id="26_otsph"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="28_pjguf"]
@@ -180,7 +181,7 @@ shader_parameter/albedo = Color(1, 1, 1, 1)
 shading_mode = 0
 albedo_color = Color(1, 1, 0, 1)
 
-[sub_resource type="HeightMapShape3D" id="HeightMapShape3D_260s1"]
+[sub_resource type="HeightMapShape3D" id="HeightMapShape3D_vv7lr"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_n51mc"]
 size = Vector3(100, 100, 100)
@@ -329,22 +330,29 @@ map_node = NodePath("..")
 debug_material = SubResource("StandardMaterial3D_bnct2")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="W3MapNode" unique_id=2001769822]
-transform = Transform3D(128, 0, 0, 0, 128, 0, 0, 0, 128, 8256, 0, -8256)
+transform = Transform3D(128, 0, 0, 0, 128, 0, 0, 0, 128, 8256, 10, -8256)
 visible = false
 script = ExtResource("28_pjguf")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="W3MapNode/StaticBody3D" unique_id=1628260596]
-visible = false
-shape = SubResource("HeightMapShape3D_260s1")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="W3MapNode/StaticBody3D" unique_id=1531117416]
+shape = SubResource("HeightMapShape3D_vv7lr")
+
+[node name="PathVisualizer3D" type="Node3D" parent="W3MapNode" unique_id=190253251]
+script = ExtResource("24_vv7lr")
+arrow_spacing = 30.0
+arrow_speed = 10.0
+marker_radius = 20.0
 
 [node name="Test_MeshInstance3D_0" type="MeshInstance3D" parent="." unique_id=2094485054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1125.7684, 178.32813, -1390.9862)
+visible = false
 mesh = SubResource("BoxMesh_n51mc")
 skeleton = NodePath("../../..")
 surface_material_override/0 = SubResource("ShaderMaterial_d7rpo")
 
 [node name="Test_MeshInstance3D_1" type="MeshInstance3D" parent="." unique_id=1263746249]
 transform = Transform3D(1, 0, 0, 0, 0.38268346, 0.92387956, 0, -0.92387956, 0.38268346, -817.4358, 149.61835, -1397.3643)
+visible = false
 mesh = SubResource("CapsuleMesh_fnoqs")
 surface_material_override/0 = SubResource("StandardMaterial3D_d7rpo")
 
