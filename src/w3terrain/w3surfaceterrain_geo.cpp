@@ -67,7 +67,7 @@ W3SurfaceTerrain::render_geo_cells(uint32_t section_id, size_t tileset_id) // NO
 
     // for each cell in this section
     for(size_t cell_idx = 0; cell_idx < W3MapSection::kNumberOfCells; ++cell_idx) {
-        if (!geo_tileset_usage[tileset_id][cell_idx]) { // Is there water in the cell?
+        if (!geo_tileset_usage[tileset_id][cell_idx]) { // Is there geo in the cell?
             continue;
         }
 
@@ -75,10 +75,6 @@ W3SurfaceTerrain::render_geo_cells(uint32_t section_id, size_t tileset_id) // NO
         const auto cell_coord = W3MapSection::calc_cell_coord_from_idx(section_origin, cell_idx);
 
         const W3MapRuntimeManager::CellPointRT& cell_rt00 = runtime_manager->get_cellpoint_rt(cell_coord);
-        const W3MapRuntimeManager::CellPointRT& cell_rt10 = runtime_manager->get_cellpoint_rt({cell_coord.x + 1, cell_coord.y});
-        const W3MapRuntimeManager::CellPointRT& cell_rt01 = runtime_manager->get_cellpoint_rt({cell_coord.x,     cell_coord.y + 1});
-        const W3MapRuntimeManager::CellPointRT& cell_rt11 = runtime_manager->get_cellpoint_rt({cell_coord.x + 1, cell_coord.y + 1});
-
         const W3Mesh *geo_mesh_ptr = nullptr;
         if (cell_rt00.check_flag(W3MapRuntimeManagerImpl::CellPointRT::GEO_CLIFF)) {
             geo_mesh_ptr = assets->geo_asset_rt(cell_rt00.tileset_id).cliff_geoset_mesh.ptr();
@@ -92,6 +88,10 @@ W3SurfaceTerrain::render_geo_cells(uint32_t section_id, size_t tileset_id) // NO
         if (geo_mesh_ptr == nullptr) {
             continue;
         }
+
+        const W3MapRuntimeManager::CellPointRT& cell_rt10 = runtime_manager->get_cellpoint_rt({cell_coord.x + 1, cell_coord.y});
+        const W3MapRuntimeManager::CellPointRT& cell_rt01 = runtime_manager->get_cellpoint_rt({cell_coord.x,     cell_coord.y + 1});
+        const W3MapRuntimeManager::CellPointRT& cell_rt11 = runtime_manager->get_cellpoint_rt({cell_coord.x + 1, cell_coord.y + 1});
 
         math::vector3 pos = runtime_manager->get_cellpoint_position(cell_coord);
         const float lh00 = runtime_manager->get_cellpoint_layer_height(cell_coord);
@@ -188,23 +188,22 @@ W3SurfaceTerrain::render_geo_cells_normals(uint32_t section_id) // NOLINT(readab
         const auto cell_coord = W3MapSection::calc_cell_coord_from_idx(section_origin, cell_idx);
 
         const W3MapRuntimeManager::CellPointRT& cell_rt00 = runtime_manager->get_cellpoint_rt(cell_coord);
-        const W3MapRuntimeManager::CellPointRT& cell_rt10 = runtime_manager->get_cellpoint_rt({cell_coord.x + 1, cell_coord.y});
-        const W3MapRuntimeManager::CellPointRT& cell_rt01 = runtime_manager->get_cellpoint_rt({cell_coord.x,     cell_coord.y + 1});
-        const W3MapRuntimeManager::CellPointRT& cell_rt11 = runtime_manager->get_cellpoint_rt({cell_coord.x + 1, cell_coord.y + 1});
-
         const W3Mesh *geo_mesh_ptr = nullptr;
         if (cell_rt00.check_flag(W3MapRuntimeManagerImpl::CellPointRT::GEO_CLIFF)) {
             geo_mesh_ptr = assets->geo_asset_rt(cell_rt00.tileset_id).cliff_geoset_mesh.ptr();
         } else if (cell_rt00.check_flag(W3MapRuntimeManagerImpl::CellPointRT::GEO_RAMP)) {
             geo_mesh_ptr = assets->geo_asset_rt(cell_rt00.tileset_id).ramp_geoset_mesh.ptr();
         } else {
-            w3_log_error("W3SurfaceTerrain::render_geo_cells_normals: Unknown geo tileset: %d !", cell_rt00.tileset_id);
             continue;
         }
 
         if (geo_mesh_ptr == nullptr) {
             continue;
         }
+
+        const W3MapRuntimeManager::CellPointRT& cell_rt10 = runtime_manager->get_cellpoint_rt({cell_coord.x + 1, cell_coord.y});
+        const W3MapRuntimeManager::CellPointRT& cell_rt01 = runtime_manager->get_cellpoint_rt({cell_coord.x,     cell_coord.y + 1});
+        const W3MapRuntimeManager::CellPointRT& cell_rt11 = runtime_manager->get_cellpoint_rt({cell_coord.x + 1, cell_coord.y + 1});
 
         math::vector3 pos = runtime_manager->get_cellpoint_position(cell_coord);
         const float lh00 = runtime_manager->get_cellpoint_layer_height(cell_coord);
