@@ -18,16 +18,16 @@ func _unhandled_input(event):
 			if cell_coords is Vector2i:
 				selected_coords = cell_coords
 				selector_changed.emit(cell_coords)
-				
+
 				print("selected_coords ", cell_coords)
 
 				var path = _path_finder.find_path(_path_start, cell_coords)
 				if path.is_empty():
-					print("Путь не найден")
+					print("Path not found.")
 				else:
-					print("Найден путь. Количество точек: ", path.size())
+					print("Path found. Number of points: ", path.size())
 					path_visualizer.show_path(path)
-					
+
 		if event.button_index == MouseButton.MOUSE_BUTTON_MIDDLE and event.pressed:
 			var cell_coords = map.pick_cell_by_screen_position(event.position)
 			if cell_coords is Vector2i:

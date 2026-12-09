@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cgj68kqe14v38" path="res://assets/textures/water_foam.png" id="20_awc2e"]
 [ext_resource type="Shader" uid="uid://btgygwwtwjpcm" path="res://assets/shaders/terrain_ground.gdshader" id="21_7ql47"]
 [ext_resource type="Shader" uid="uid://bwccr61ip4qcc" path="res://assets/shaders/terrain_cliff.gdshader" id="22_ao3jg"]
-[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="24_3rm3j"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://scripts/path_visualizer_3d.gd" id="24_3rm3j"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="25_83cl1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrm1c"]

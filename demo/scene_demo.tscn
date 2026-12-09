@@ -22,7 +22,7 @@
 [ext_resource type="ArrayMesh" uid="uid://d3wc5586kb13g" path="res://assets/imported/Geosets/ground_ramps.obj" id="20_2cxwy"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="20_vuprs"]
 [ext_resource type="Texture2D" uid="uid://clek2bqbss2gv" path="res://assets/imported/ReplaceableTextures/Cliff/Cliff1.dds" id="21_qi3jj"]
-[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="23_4wjiy"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://scripts/path_visualizer_3d.gd" id="23_4wjiy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrm1c"]
 shading_mode = 0

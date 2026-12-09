@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://clek2bqbss2gv" path="res://assets/imported/ReplaceableTextures/Cliff/Cliff1.dds" id="17_otsph"]
 [ext_resource type="Shader" uid="uid://dapke3xfnlcxa" path="res://assets/shaders/water.gdshader" id="23_qe25m"]
 [ext_resource type="Texture2D" uid="uid://cgj68kqe14v38" path="res://assets/textures/water_foam.png" id="24_b6pdu"]
-[ext_resource type="Script" uid="uid://g15elludyuno" path="res://path_visualizer_3d.gd" id="24_vv7lr"]
+[ext_resource type="Script" uid="uid://g15elludyuno" path="res://scripts/path_visualizer_3d.gd" id="24_vv7lr"]
 [ext_resource type="Script" uid="uid://clefr3i4v05fs" path="res://w3map_node.gd" id="25_s2tdf"]
 [ext_resource type="Texture2D" uid="uid://ck4jeri3rja1b" path="res://godot.png" id="26_otsph"]
 [ext_resource type="Script" uid="uid://ch0rfoo3ylumt" path="res://static_body_3d.gd" id="28_pjguf"]
@@ -51,6 +51,12 @@ texture = ExtResource("17_otsph")
 cliff_geoset_mesh = ExtResource("13_ww0kn")
 ramp_geoset_mesh = ExtResource("15_urnxt")
 ground_id = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_lbcsi"]
+size = Vector3(0.383667, 0.025146484, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cfgyh"]
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_chq4v"]
 
@@ -318,6 +324,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7936, 0, 8448)
 top_level = true
 script = ExtResource("25_s2tdf")
 
+[node name="Bridge0" type="MeshInstance3D" parent="W3MapNode" unique_id=1362853317 groups=["bridges"]]
+transform = Transform3D(637.42413, 0, -770.5133, 0, 999.99994, 0, 770.5134, 0, 637.4241, 12886.102, 254.83026, -7895.4385)
+mesh = SubResource("BoxMesh_lbcsi")
+surface_material_override/0 = SubResource("StandardMaterial3D_cfgyh")
+
+[node name="Bridge1" type="MeshInstance3D" parent="W3MapNode" unique_id=533125884 groups=["bridges"]]
+transform = Transform3D(-623.64355, 0, -781.709, 0, 1000.00006, 0, 781.70905, 0, -623.64343, 10381.8125, 256.5938, -7249.916)
+mesh = SubResource("BoxMesh_lbcsi")
+surface_material_override/0 = SubResource("StandardMaterial3D_cfgyh")
+
 [node name="W3SurfaceWater" type="W3SurfaceWater" parent="W3MapNode" unique_id=1263766199 node_paths=PackedStringArray("map_node")]
 water_material = SubResource("ShaderMaterial_1spff")
 map_node = NodePath("..")
@@ -345,7 +361,6 @@ marker_radius = 20.0
 
 [node name="Test_MeshInstance3D_0" type="MeshInstance3D" parent="." unique_id=2094485054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1125.7684, 178.32813, -1390.9862)
-visible = false
 mesh = SubResource("BoxMesh_n51mc")
 skeleton = NodePath("../../..")
 surface_material_override/0 = SubResource("ShaderMaterial_d7rpo")
