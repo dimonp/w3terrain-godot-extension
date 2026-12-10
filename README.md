@@ -1,6 +1,6 @@
 # Godot Extension: 3D Terrain for Warcraft III Maps (W3E)
 
-A high-performance GDExtension for Godot Engine that renders Warcraft III‑style terrain (`.w3e` files) in real‑time 3D. It provides a `W3MapNode` scene node that loads W3E terrain data, manages ground and cliff assets, and renders the landscape with dynamic section culling, LOD, and efficient memory caching.
+A high-performance GDExtension for Godot Engine that renders Warcraft III‑style terrain (`.w3e` files) in real‑time 3D. It provides a `W3MapNode` scene node that loads W3E terrain data, manages ground and cliff assets, and renders the landscape with dynamic section culling.
 
 ![Screenshot](screenshots/screenshot.jpg)
 
@@ -41,7 +41,6 @@ A high-performance GDExtension for Godot Engine that renders Warcraft III‑styl
 │   ├── camera.gd          # Example GDScript camera
 │   └── assets/            # Sample textures and models
 ├── godot‑cpp/             (submodule) Godot C++ bindings
-├── lru_memory_manager/    (submodule) LRU cache implementation
 ├── quadtree/              (submodule) Quadtree for spatial queries
 └── test/                  Unit tests (Google Test)
 ```

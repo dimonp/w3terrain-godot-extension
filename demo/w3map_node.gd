@@ -8,8 +8,9 @@ var _path_finder: PathFinder
 
 var _path_start: Vector2i = Vector2i(64, 64)
 
-@onready var path_visualizer: PathVisualizer3D = $PathVisualizer3D
-@onready var collision: CollisionShape3D = $StaticBody3D/CollisionShape3D
+@onready var _path_visualizer: PathVisualizer3D = $PathVisualizer3D
+@onready var _collision: CollisionShape3D = $StaticBody3D/CollisionShape3D
+@onready var _start_flag: StartPositionFlag3D = $StartFlag3D
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton:
@@ -26,12 +27,13 @@ func _unhandled_input(event):
 					print("Path not found.")
 				else:
 					print("Path found. Number of points: ", path.size())
-					path_visualizer.show_path(path)
+					_path_visualizer.show_path(path)
 
 		if event.button_index == MouseButton.MOUSE_BUTTON_MIDDLE and event.pressed:
 			var cell_coords = map.pick_cell_by_screen_position(event.position)
 			if cell_coords is Vector2i:
 				_path_start = cell_coords
+				_start_flag.set_start_position(_path_start)
 				print("path_start=", cell_coords)
 
 func _ready():
@@ -54,11 +56,15 @@ func _on_map_initialized(_map_node: Object) -> void:
 		collision_node.initialize(self, _grid_utils)
 
 		var height_shape: HeightMapShape3D = \
-			collision.shape as HeightMapShape3D
+			_collision.shape as HeightMapShape3D
 		_path_finder = PathFinder.new()
 		_path_finder.initialize(height_shape, _grid_utils)
 
-		path_visualizer.initialize(collision, _grid_utils)
+		_path_visualizer.initialize(_collision, _grid_utils)
+
+		if _start_flag.initialize(_collision, _grid_utils):
+			_start_flag.set_start_position(_path_start)
+			_start_flag.show_flag()
 
 func _on_map_info_ui_create_new_map(size_x: int, size_y: int) -> void:
 	var size := Vector2i(size_x, size_y)

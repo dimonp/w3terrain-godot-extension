@@ -172,11 +172,15 @@ render_priority = 0
 shader = ExtResource("5_on6u8")
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/alpha_scissor_threshold = 0.50000002375
+shader_parameter/roughness = 0.85
+shader_parameter/specular = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0q0e"]
 render_priority = 0
 shader = ExtResource("12_u3b0v")
 shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/roughness = 0.85
+shader_parameter/specular = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bnct2"]
 shading_mode = 0
@@ -272,8 +276,8 @@ anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
-map_name = "Demo01.w3e"
-map_size = Vector2i(129, 97)
+map_name = "(4)Deadlock.w3e"
+map_size = Vector2i(161, 161)
 
 [node name="ProgressBarMapLoad" type="ProgressBar" parent="CanvasLayer" unique_id=1492499676]
 unique_name_in_owner = true
@@ -286,7 +290,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -2.0
 offset_top = -13.5
-offset_right = 198.0
+offset_right = 2.0
 offset_bottom = 13.5
 value = 100.0
 
@@ -324,7 +328,6 @@ geo_resources = Array[W3GeoResource]([SubResource("W3GeoResource_fnoqs"), SubRes
 camera = NodePath("../FreeLookCamera")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10240, 0, 10240)
 top_level = true
-visible = false
 script = ExtResource("18_tl6ok")
 
 [node name="W3SurfaceWater" type="W3SurfaceWater" parent="W3MapNode" unique_id=667545736 node_paths=PackedStringArray("map_node")]
@@ -363,3 +366,5 @@ mesh = SubResource("CapsuleMesh_fnoqs")
 surface_material_override/0 = SubResource("StandardMaterial3D_d7rpo")
 
 [connection signal="create_new_map" from="CanvasLayer/MapInfoUI" to="W3MapNode" method="_on_map_info_ui_create_new_map"]
+[connection signal="map_initialization_progress" from="W3MapNode" to="W3MapNode" method="_on_map_initialization_progress"]
+[connection signal="map_initialized" from="W3MapNode" to="W3MapNode" method="_on_map_initialized"]
