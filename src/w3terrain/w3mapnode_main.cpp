@@ -132,10 +132,7 @@ W3MapNode::on_geo_assets_changed()
 {
     w3_log_debug("W3MapNode::on_geo_assets_changed");
 
-    // TODO: should be changed
-    runtime_manager_ = std::make_unique<W3MapRuntimeManagerImpl>(
-        get_assets(),
-        informator_.get());
+    runtime_manager_->on_assets_changed();
 
     if (sections_manager_) {
         sections_manager_->set_dirty_all();

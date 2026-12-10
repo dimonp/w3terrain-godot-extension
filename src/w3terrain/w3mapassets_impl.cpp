@@ -101,7 +101,7 @@ W3MapAssetsImpl::check_and_warning_geo_asset(size_t asset_idx) const
 void
 W3MapAssetsImpl::prepare_geo_assets_rt()
 {
-    const size_t geo_assets_size = geo_assets_.size();
+    const int64_t geo_assets_size = geo_assets_.size();
     geo_assets_rt_.clear();
     geo_assets_rt_.resize(geo_assets_size);
     assets_dirty_flag_ = true;

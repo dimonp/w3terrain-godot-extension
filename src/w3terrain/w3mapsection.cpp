@@ -38,6 +38,8 @@ W3MapSection::operator=(W3MapSection&& rhs) noexcept
 void
 W3MapSection::update_cell(const Coord2D& cell_coords, const size_t cell_idx, W3MapRuntimeManager* runtime)
 {
+    w3_assert(runtime != nullptr);
+
     const W3MapRuntimeManager::CellPointRT& cell_rt = runtime->get_cellpoint_rt(cell_coords);
 
     // mark cell as unusable for all geoset ground meshes

@@ -39,6 +39,8 @@ public:
     bool test_cell_intersection(const Coord2D& coords, const math::line3& line) const override;
     std::optional<math::vector3> get_cell_intersection_point(const Coord2D& coords, const math::line3& line) const override;
 
+    void on_assets_changed();
+
 private:
     const auto* w3e_map() const;
 

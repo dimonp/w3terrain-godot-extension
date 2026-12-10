@@ -341,4 +341,11 @@ W3MapRuntimeManagerImpl::initialize(const std::function<bool(int)>& progress_cal
     }
 }
 
+void
+W3MapRuntimeManagerImpl::on_assets_changed()
+{
+    cellpoints_rt_.clear();
+    initialize(nullptr);
+}
+
 }  // namespace w3terr

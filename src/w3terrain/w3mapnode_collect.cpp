@@ -41,7 +41,8 @@ W3MapNode::collect_visible_sections()
             camera->get_global_transform(),
             get_global_transform());
 
-        for(uint32_t section_id : collector_->get_visible_sections()) {
+        const auto& visible_sections = collector_->get_visible_sections();
+        for(uint32_t section_id : visible_sections) {
             get_section_manager()->refresh_section(section_id);
         }
         last_farme_id = frame_id;
