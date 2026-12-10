@@ -172,11 +172,15 @@ render_priority = 0
 shader = ExtResource("20_s6ksf")
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/alpha_scissor_threshold = 0.50000002375
+shader_parameter/roughness = 0.85
+shader_parameter/specular = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0q0e"]
 render_priority = 0
 shader = ExtResource("21_02nfn")
 shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/roughness = 0.85
+shader_parameter/specular = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bnct2"]
 shading_mode = 0
@@ -187,6 +191,18 @@ shading_mode = 0
 vertex_color_use_as_albedo = true
 
 [sub_resource type="HeightMapShape3D" id="HeightMapShape3D_260s1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fqub1"]
+size = Vector3(0.383667, 0.025146484, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ryve1"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryve1"]
+size = Vector3(0.383667, 0.025146484, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n8uyd"]
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n51mc"]
 size = Vector3(100, 100, 100)
@@ -370,6 +386,21 @@ arrow_spacing = 30.0
 arrow_speed = 10.0
 marker_radius = 20.0
 
+[node name="Bridge0" type="MeshInstance3D" parent="W3MapNode" unique_id=891182627 groups=["bridges"]]
+transform = Transform3D(637.42413, 0, -770.5133, 0, 999.99994, 0, 770.5134, 0, 637.4241, 12886.102, 254.83026, -7895.4385)
+mesh = SubResource("BoxMesh_fqub1")
+surface_material_override/0 = SubResource("StandardMaterial3D_ryve1")
+
+[node name="Bridge1" type="MeshInstance3D" parent="W3MapNode" unique_id=219010015 groups=["bridges"]]
+transform = Transform3D(-623.64355, 0, -781.709, 0, 1000.00006, 0, 781.70905, 0, -623.64343, 10381.8125, 256.5938, -7249.916)
+mesh = SubResource("BoxMesh_fqub1")
+surface_material_override/0 = SubResource("StandardMaterial3D_ryve1")
+
+[node name="Bridge2" type="MeshInstance3D" parent="W3MapNode" unique_id=185045413 groups=["bridges"]]
+transform = Transform3D(-235.72752, 0, -971.81915, 0, 1000.0002, 0, 971.8193, 0, -235.72742, 7790.464, 256.59378, -3277.3555)
+mesh = SubResource("BoxMesh_ryve1")
+surface_material_override/0 = SubResource("StandardMaterial3D_n8uyd")
+
 [node name="Test_MeshInstance3D_0" type="MeshInstance3D" parent="." unique_id=1576235610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1125.7684, 178.32813, -1390.9862)
 mesh = SubResource("BoxMesh_n51mc")
@@ -382,5 +413,6 @@ mesh = SubResource("CapsuleMesh_fnoqs")
 surface_material_override/0 = SubResource("StandardMaterial3D_d7rpo")
 
 [connection signal="create_new_map" from="CanvasLayer/MapInfoUI" to="W3MapNode" method="_on_map_info_ui_create_new_map"]
+[connection signal="toggle_normals" from="CanvasLayer/MapInfoUI" to="W3MapNode" method="_on_map_info_ui_toggle_normals"]
 [connection signal="map_initialized" from="W3MapNode" to="W3MapNode" method="_on_map_initialized"]
 [connection signal="map_initialized" from="W3MapNode" to="W3MapNode/StaticBody3D" method="_on_w3_map_node_map_initialized"]

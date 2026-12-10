@@ -36,6 +36,7 @@ func _unhandled_input(event):
 
 func _ready():
 	print("Map node ready: ", name)
+	get_viewport().physics_object_picking = false
 
 func _on_map_initialized(_map_node: Object) -> void:
 	var map_name = map.get_map_name()
@@ -63,7 +64,7 @@ func _on_map_info_ui_create_new_map(size_x: int, size_y: int) -> void:
 	var size := Vector2i(size_x, size_y)
 	editor.create_map(size, 1, 1)
 
-func _on_map_initialization_progress(map_node: Object, percent: int) -> void:
+func _on_map_initialization_progress(_map_node: Object, percent: int) -> void:
 	var pb = %ProgressBarMapLoad
 	pb.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	pb.value = percent;

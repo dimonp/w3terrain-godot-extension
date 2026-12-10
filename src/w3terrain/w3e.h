@@ -31,17 +31,17 @@ struct W3eCell {
         BOUNDARY    = 0b1000
     };
 
-    float get_layer_height() const
+    float get_layer_height() const noexcept
     {
         return (static_cast<float>(height_layer) - kW3MapMapBaseHeightLayer) * kW3MapTile2DSize;
     }
 
-    float get_ground_height() const
+    float get_ground_height() const noexcept
     {
         return static_cast<float>(static_cast<int32_t>(ground_height) - kW3MapMapBaseHeight) * 0.25F;
     }
 
-    void set_ground_height(float height)
+    void set_ground_height(float height) noexcept
     {
         const auto ground_height = static_cast<uint16_t>((height / 0.25F) + kW3MapMapBaseHeight);
         if (ground_height <= kW3MapMapMaxHeight) {
@@ -49,12 +49,12 @@ struct W3eCell {
         }
     }
 
-    float get_water_height() const
+    float get_water_height() const noexcept
     {
         return static_cast<float>(static_cast<int32_t>(water_height) - kW3MapMapBaseHeight - 358) * 0.25F;
     }
 
-    void set_water_height(float height)
+    void set_water_height(float height) noexcept
     {
         const auto water_height = static_cast<uint16_t>((height / 0.25F) + kW3MapMapBaseHeight + 358);
         if (water_height <= kW3MapMapMaxHeight) {
@@ -62,22 +62,22 @@ struct W3eCell {
         }
     }
 
-    float calc_total_height() const
+    float calc_total_height() const noexcept
     {
         return get_layer_height() + get_ground_height();
     }
 
-    bool check_flag(Flags flag) const
+    bool check_flag(Flags flag) const noexcept
     {
         return (this->flags & flag) != 0;
     }
 
-    uint8_t set_flag(Flags flag)
+    uint8_t set_flag(Flags flag) noexcept
     {
         return this->flags |= flag;
     }
 
-    uint8_t clear_flag(Flags flag)
+    uint8_t clear_flag(Flags flag) noexcept
     {
         return this->flags &= static_cast<uint8_t>(~flag);
     }
@@ -90,18 +90,18 @@ public:
     static constexpr char const* kW3eMagik = "W3E!";
 
 
-    const W3eCell& get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const;
-    W3eCell& get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y);
+    const W3eCell& get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
+    W3eCell& get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) noexcept;
 
-    bool is_valid_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const;
-    bool is_valid_cell(int32_t coord_2d_x, int32_t coord_2d_y) const;
+    bool is_valid_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
+    bool is_valid_cell(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
 
-    uint32_t get_ground_tilesets_count() const;
-    uint32_t get_geo_tilesets_count() const;
-    int32_t get_map_2d_size_x() const;
-    int32_t get_map_2d_size_y() const;
-    float get_map_3d_offset_x() const;
-    float get_map_3d_offset_z() const;
+    uint32_t get_ground_tilesets_count() const noexcept;
+    uint32_t get_geo_tilesets_count() const noexcept;
+    int32_t get_map_2d_size_x() const noexcept;
+    int32_t get_map_2d_size_y() const noexcept;
+    float get_map_3d_offset_x() const noexcept;
+    float get_map_3d_offset_z() const noexcept;
 
     bool create_empty(
         int32_t dim_2d_x, int32_t dim_2d_y,
@@ -109,25 +109,25 @@ public:
         float map_3d_offset_x = 0.0F, float map_3d_offset_z = 0.0F
     );
 
-    float get_cellpoint_layer_height(int32_t coord_2d_x, int32_t coord_2d_y) const;
-    float get_cellpoint_ground_height(int32_t coord_2d_x, int32_t coord_2d_y) const;
-    float get_cellpoint_water_height(int32_t coord_2d_x, int32_t coord_2d_y) const;
+    float get_cellpoint_layer_height(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
+    float get_cellpoint_ground_height(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
+    float get_cellpoint_water_height(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
 
-    void set_cellpoint_ground_height(int32_t coord_2d_x, int32_t coord_2d_y, float height);
-    void set_cellpoint_water_height(int32_t coord_2d_x, int32_t coord_2d_y, float height);
+    void set_cellpoint_ground_height(int32_t coord_2d_x, int32_t coord_2d_y, float height) noexcept;
+    void set_cellpoint_water_height(int32_t coord_2d_x, int32_t coord_2d_y, float height) noexcept;
 
-    uint8_t get_cellpoint_layer(int32_t coord_2d_x, int32_t coord_2d_y) const;
-    void set_cellpoint_layer(int32_t coord_2d_x, int32_t coord_2d_y, uint8_t layer);
+    uint8_t get_cellpoint_layer(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
+    void set_cellpoint_layer(int32_t coord_2d_x, int32_t coord_2d_y, uint8_t layer) noexcept;
 
-    float get_cellpoint_total_height(int32_t coord_2d_x, int32_t coord_2d_y) const;
+    float get_cellpoint_total_height(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
 
-    static math::vector3 map_cellpoint_position_2d_to_3d(int32_t coord_2d_x, int32_t coord_2d_y) ;
-    math::vector3 get_cellpoint_position(int32_t coord_2d_x, int32_t coord_2d_y) const;
-    math::vector3 get_cellpoint_water_position(int32_t coord_2d_x, int32_t coord_2d_y) const;
+    static math::vector3 map_cellpoint_position_2d_to_3d(int32_t coord_2d_x, int32_t coord_2d_y) noexcept;
+    math::vector3 get_cellpoint_position(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
+    math::vector3 get_cellpoint_water_position(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
 
-    math::vector3 calc_cellpoint_normal(int32_t coord_2d_x, int32_t coord_2d_y) const;
-    math::bbox3 calc_cell_bbox(int32_t coord_2d_x, int32_t coord_2d_y) const;
-    math::bbox3 calc_cellpoints_bbox(int32_t from_2d_x, int32_t from_2d_y, int32_t dim) const;
+    math::vector3 calc_cellpoint_normal(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
+    math::bbox3 calc_cell_bbox(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept;
+    math::bbox3 calc_cellpoints_bbox(int32_t from_2d_x, int32_t from_2d_y, int32_t dim) const noexcept;
 
 protected:
     bool initialize();
@@ -152,7 +152,7 @@ protected:
 
 inline
 bool
-W3e::is_valid_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const
+W3e::is_valid_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept
 {
     return coord_2d_x >= 0 && coord_2d_y >= 0 &&
         coord_2d_x < map_size_x_ && coord_2d_y < map_size_y_;
@@ -160,7 +160,7 @@ W3e::is_valid_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const
 
 inline
 bool
-W3e::is_valid_cell(int32_t coord_2d_x, int32_t coord_2d_y) const
+W3e::is_valid_cell(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept
 {
     return coord_2d_x >= 0 && coord_2d_y >= 0 &&
         coord_2d_x < map_size_x_ - 1 && coord_2d_y < map_size_y_ - 1;
@@ -168,7 +168,7 @@ W3e::is_valid_cell(int32_t coord_2d_x, int32_t coord_2d_y) const
 
 inline
 const W3eCell&
-W3e::get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const
+W3e::get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept
 {
     w3_assert(is_valid_cellpoint(coord_2d_x, coord_2d_y));
     size_t index = calc_map_array_index(coord_2d_x, coord_2d_y, map_size_x_);
@@ -177,7 +177,7 @@ W3e::get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) const
 
 inline
 W3eCell&
-W3e::get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y)
+W3e::get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y) noexcept
 {
     w3_assert(is_valid_cellpoint(coord_2d_x, coord_2d_y));
     size_t index = calc_map_array_index(coord_2d_x, coord_2d_y, map_size_x_);
@@ -186,49 +186,49 @@ W3e::get_cellpoint(int32_t coord_2d_x, int32_t coord_2d_y)
 
 inline
 uint32_t
-W3e::get_ground_tilesets_count() const
+W3e::get_ground_tilesets_count() const noexcept
 {
     return number_of_ground_tilesets_;
 }
 
 inline
 uint32_t
-W3e::get_geo_tilesets_count() const
+W3e::get_geo_tilesets_count() const noexcept
 {
     return number_of_geo_tilesets_;
 }
 
 inline
 int32_t
-W3e::get_map_2d_size_x() const
+W3e::get_map_2d_size_x() const noexcept
 {
     return map_size_x_;
 }
 
 inline
 int32_t
-W3e::get_map_2d_size_y() const
+W3e::get_map_2d_size_y() const noexcept
 {
     return map_size_y_;
 }
 
 inline
 float
-W3e::get_map_3d_offset_x() const
+W3e::get_map_3d_offset_x() const noexcept
 {
     return map_3d_offset_x_;
 }
 
 inline
 float
-W3e::get_map_3d_offset_z() const
+W3e::get_map_3d_offset_z() const noexcept
 {
     return map_3d_offset_z_;
 }
 
 inline
 math::vector3
-W3e::map_cellpoint_position_2d_to_3d(int32_t coord_2d_x, int32_t coord_2d_y)
+W3e::map_cellpoint_position_2d_to_3d(int32_t coord_2d_x, int32_t coord_2d_y) noexcept
 {
     math::vector3 pos;
     pos.x = get_3d_coord_from_2d_x(coord_2d_x);
@@ -238,56 +238,56 @@ W3e::map_cellpoint_position_2d_to_3d(int32_t coord_2d_x, int32_t coord_2d_y)
 
 inline
 float
-W3e::get_cellpoint_layer_height(int32_t coord_2d_x, int32_t coord_2d_y) const
+W3e::get_cellpoint_layer_height(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept
 {
     return get_cellpoint(coord_2d_x, coord_2d_y).get_layer_height();
 }
 
 inline
 float
-W3e::get_cellpoint_ground_height(int32_t coord_2d_x, int32_t coord_2d_y) const
+W3e::get_cellpoint_ground_height(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept
 {
     return get_cellpoint(coord_2d_x, coord_2d_y).get_ground_height();
 }
 
 inline
 float
-W3e::get_cellpoint_water_height(int32_t coord_2d_x, int32_t coord_2d_y) const
+W3e::get_cellpoint_water_height(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept
 {
     return get_cellpoint(coord_2d_x, coord_2d_y).get_water_height();
 }
 
 inline
 float
-W3e::get_cellpoint_total_height(int32_t coord_2d_x, int32_t coord_2d_y) const
+W3e::get_cellpoint_total_height(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept
 {
     return get_cellpoint(coord_2d_x, coord_2d_y).calc_total_height();
 }
 
 inline
 uint8_t
-W3e::get_cellpoint_layer(int32_t coord_2d_x, int32_t coord_2d_y) const
+W3e::get_cellpoint_layer(int32_t coord_2d_x, int32_t coord_2d_y) const noexcept
 {
     return get_cellpoint(coord_2d_x, coord_2d_y).height_layer;
 }
 
 inline
 void
-W3e::set_cellpoint_layer(int32_t coord_2d_x, int32_t coord_2d_y, uint8_t layer)
+W3e::set_cellpoint_layer(int32_t coord_2d_x, int32_t coord_2d_y, uint8_t layer) noexcept
 {
     get_cellpoint(coord_2d_x, coord_2d_y).height_layer = layer;
 }
 
 inline
 void
-W3e::set_cellpoint_ground_height(int32_t coord_2d_x, int32_t coord_2d_y, float height)
+W3e::set_cellpoint_ground_height(int32_t coord_2d_x, int32_t coord_2d_y, float height) noexcept
 {
     get_cellpoint(coord_2d_x, coord_2d_y).set_ground_height(height);
 }
 
 inline
 void
-W3e::set_cellpoint_water_height(int32_t coord_2d_x, int32_t coord_2d_y, float height)
+W3e::set_cellpoint_water_height(int32_t coord_2d_x, int32_t coord_2d_y, float height) noexcept
 {
     get_cellpoint(coord_2d_x, coord_2d_y).set_water_height(height);
 }

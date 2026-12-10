@@ -177,11 +177,15 @@ render_priority = 0
 shader = ExtResource("7_s6b7c")
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/alpha_scissor_threshold = 0.50000002375
+shader_parameter/roughness = 0.85
+shader_parameter/specular = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0q0e"]
 render_priority = 0
 shader = ExtResource("14_vn2gu")
 shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/roughness = 0.85
+shader_parameter/specular = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bnct2"]
 shading_mode = 0
@@ -334,6 +338,11 @@ transform = Transform3D(-623.64355, 0, -781.709, 0, 1000.00006, 0, 781.70905, 0,
 mesh = SubResource("BoxMesh_lbcsi")
 surface_material_override/0 = SubResource("StandardMaterial3D_cfgyh")
 
+[node name="Bridge2" type="MeshInstance3D" parent="W3MapNode" unique_id=432066033 groups=["bridges"]]
+transform = Transform3D(-327.59372, 0, -944.8187, 0, 1000.0002, 0, 944.81885, 0, -327.59357, 7828.347, 256.59378, -3277.3555)
+mesh = SubResource("BoxMesh_lbcsi")
+surface_material_override/0 = SubResource("StandardMaterial3D_cfgyh")
+
 [node name="W3SurfaceWater" type="W3SurfaceWater" parent="W3MapNode" unique_id=1263766199 node_paths=PackedStringArray("map_node")]
 water_material = SubResource("ShaderMaterial_1spff")
 map_node = NodePath("..")
@@ -347,7 +356,6 @@ debug_material = SubResource("StandardMaterial3D_bnct2")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="W3MapNode" unique_id=2001769822]
 transform = Transform3D(128, 0, 0, 0, 128, 0, 0, 0, 128, 8256, 10, -8256)
-visible = false
 script = ExtResource("28_pjguf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="W3MapNode/StaticBody3D" unique_id=1531117416]
