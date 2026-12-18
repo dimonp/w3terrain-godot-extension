@@ -82,7 +82,7 @@ W3MapNode::load_map()
 
     // Extend root bounding box to power of two size (192 -> 256, 384 -> 512)
     // This is necessary for the quadtree to work with maps whose size is not a power of two.
-    // Also make the root bbox square by xz with the maximum size (to support non-square cards)
+    // Also make the root bbox square by xz with the maximum size (to support non-square maps)
     const int32_t ext_map_size_x = math::lower_bound_power_of_two(get_w3e()->get_map_2d_size_x() - 1) + 1;
     const int32_t ext_map_size_y = math::lower_bound_power_of_two(get_w3e()->get_map_2d_size_y() - 1) + 1;
 

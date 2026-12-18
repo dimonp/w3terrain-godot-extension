@@ -75,11 +75,14 @@ func find_path(
 	start: Vector2i,
 	goal: Vector2i,
 	max_step_height: float = INF,
-	height_cost_weight: float = 0.0
+	height_cost_multiplier: float = 0.0
 ) -> Array[Vector2i]:
 
 	if _grid_utils == null or _heights.is_empty():
 		return []
+
+	# Negative weights could create negative movement costs and break A*.
+	var height_weight := maxf(height_cost_multiplier, 0.0)
 
 	if not _in_bounds(start) or not _in_bounds(goal):
 		return []
@@ -195,7 +198,7 @@ func find_path(
 			var move_cost: float = SQRT2 if diagonal else 1.0
 
 			# Add an optional penalty for height differences.
-			move_cost += height_delta * height_cost_weight
+			move_cost += height_delta * height_weight
 
 			var tentative_g: float = (
 				_g_score[current_id] + move_cost

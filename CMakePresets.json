@@ -59,6 +59,11 @@
             "configuration": "Debug"
         },
         {
+            "name": "msbuild-build-release",
+            "configurePreset": "msbuild-multi-config",
+            "configuration": "Release"
+        },
+        {
             "name": "msbuild-build-release-dbg",
             "configurePreset": "msbuild-multi-config",
             "configuration": "RelWithDebInfo"
@@ -69,6 +74,11 @@
             "configuration": "Debug"
         },
         {
+            "name": "gcc-build-release",
+            "configurePreset": "gcc-multi-config",
+            "configuration": "Release"
+        },
+        {
             "name": "gcc-build-release-dbg",
             "configurePreset": "gcc-multi-config",
             "configuration": "RelWithDebInfo"
@@ -77,6 +87,11 @@
             "name": "clang-build-debug",
             "configurePreset": "clang-multi-config",
             "configuration": "Debug"
+        },
+        {
+            "name": "clang-build-release",
+            "configurePreset": "clang-multi-config",
+            "configuration": "Release"
         },
         {
             "name": "clang-build-release-dbg",
